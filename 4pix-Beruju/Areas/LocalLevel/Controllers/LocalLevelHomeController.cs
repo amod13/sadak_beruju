@@ -557,7 +557,7 @@ namespace _4pix_Beruju.Areas.LocalLevel.Controllers
             DashboardViewModel model = new DashboardViewModel();
             model.SamparikshadDetailByTypeVMList = new List<SamparikshadDetailByTypeVM>();
             model.FiscalYearId = 5;
-            model.SamparikshadDetailByTypeVMList = RS.SP_GetSamparikshadDetailsForDashboard(id, model.FiscalYearId);
+            model.SamparikshadDetailByTypeVMList = RS.SP_GetSamparikshadDetailsForDashboard(CurrentUserOfficeId);
             model.OfficeTypeSearchId = 2;//by default ministry Id
             return View(model);
         }

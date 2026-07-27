@@ -503,12 +503,12 @@ namespace _4pix_Beruju.Services
         }
 
 
-        public List<SamparikshadDetailByTypeVM> SP_GetSamparikshadDetailsForDashboard(int UserTypeId, int FiscalYearId)
+        public List<SamparikshadDetailByTypeVM> SP_GetSamparikshadDetailsForDashboard( int OfficeId)
         {
             List<SamparikshadDetailByTypeVM> returnList = new List<SamparikshadDetailByTypeVM>();
             using (BerujuEntities db = new BerujuEntities())
             {
-                returnList = db.Database.SqlQuery<SamparikshadDetailByTypeVM>("SP_GetSamparikshadDetailsForDashboard {0},{1}", UserTypeId, FiscalYearId).ToList();
+                returnList = db.Database.SqlQuery<SamparikshadDetailByTypeVM>("SP_GetSamparikshadDetailsForDashboard {0}", OfficeId).ToList();
 
             }
             return returnList;
