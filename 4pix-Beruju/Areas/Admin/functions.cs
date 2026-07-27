@@ -41,7 +41,7 @@ namespace _4pix_Beruju.Areas.Admin
             using (BerujuEntities ent = new BerujuEntities())
             {
                 List<SelectListItem> ddlList = new List<SelectListItem>();
-                return new SelectList(ent.Database.SqlQuery<SelectListModelFunctionClass>(@"select FiscalYearId as ID,FiscalYearTitle as Title from FiscalYearRecord where ShowHide=1 order by DisplayOrder").ToList(), "Id", "Title");
+                return new SelectList(ent.Database.SqlQuery<SelectListModelFunctionClass>(@"select FiscalYearId as ID,FiscalYearTitle as Title from FiscalYearRecord  order by DisplayOrder").ToList(), "Id", "Title");
             }
 
         }
@@ -682,7 +682,7 @@ namespace _4pix_Beruju.Areas.Admin
                 try
                 {
                     model = db.Database.SqlQuery<OfficeNameAndCodeReturnModel>("select OfficeName, OfficeCode as OfficeCode From OfficeDetail where OfficeDetailId=@id", new SqlParameter("@id", CurrentloginOfficeId)).FirstOrDefault();
-                   OfficeName = model.OfficeName;
+                    OfficeName = model.OfficeName;
                     OfficeCode = model.OfficeCode;
 
                 }
