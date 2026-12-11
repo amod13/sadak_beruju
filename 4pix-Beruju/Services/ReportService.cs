@@ -136,6 +136,16 @@ namespace _4pix_Beruju.Services
             return returnList;
         }
 
+        public List<BerujuSampaReportModel> BerujuFurcheutJistReportAdmin(int OfficeId, int OfficeTypeId, int FiscalYearId, int KoshTypeId)
+        {
+            List<BerujuSampaReportModel> returnList = new List<BerujuSampaReportModel>();
+            using (BerujuEntities db = new BerujuEntities())
+            {
+                returnList = db.Database.SqlQuery<BerujuSampaReportModel>("Rpt_GetBerujuFurcheutJistReportAdmin {0},{1},{2},{3}", OfficeId, OfficeTypeId, FiscalYearId, KoshTypeId).ToList();
+
+            }
+            return returnList;
+        }
 
 
 
@@ -673,115 +683,660 @@ namespace _4pix_Beruju.Services
         //}
 
 
-        public void ExportExternalBerujuToExcel(HttpResponseBase response, ReportVIewModel model)
+
+        //83/84 ma ako change
+        //    public void ExportExternalBerujuToExcel(HttpResponseBase response, ReportVIewModel model)
+        //    {
+        //        string query = @"
+        //    SELECT 
+        //        EB.OfficeId,
+        //        OFC.OfficeName,
+        //        OFC.OfficeCode,
+        //        EB.BerujuTypeId,
+        //        EB.ExternalBerujuId,
+        //        EB.BerujuNumber,
+        //        EB.BerujuDetails,
+        //        EB.VoucharAmunt BerujuAmount,
+        //        BT.TypeName,
+        //        FY.FiscalYearTitle,
+        //        BST.SubTitle,
+        //        BSCT.SubTitleChild,
+        //        EB.BudgetSubTitle,
+        //        CP.TItlle as KharchaSirsak,
+        //        sd.LetterNumber,
+        //        sd.RevisedDate,
+        //        sd.ReviesedVoucherAmount,
+        //        sm.TotalAmount furcheutamount,
+        //        sm.LetterNumber furcheutreqchalani,
+        //        sm.RequestedDateNep furcheutreqdate,
+
+        //        STUFF(
+        //            (SELECT ',' + TWD.PanNumber
+        //             FROM ToWhomDetails TWD
+        //             WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
+        //             AND TWD.PanNumber IS NOT NULL
+        //             AND LTRIM(RTRIM(TWD.PanNumber)) <> ''
+        //             FOR XML PATH(''), TYPE
+        //            ).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS PanNo,
+
+        //        STUFF(
+        //            (SELECT ',' + TWD.PersonName
+        //             FROM ToWhomDetails TWD
+        //             WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
+        //             AND TWD.PersonName IS NOT NULL
+        //             AND LTRIM(RTRIM(TWD.PersonName)) <> ''
+        //             FOR XML PATH(''), TYPE
+        //            ).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS FirmName,
+
+        //        STUFF(
+        //            (SELECT ',' + OD.OfficeCode + '-' + OD.OfficeName
+        //             FROM ExternalBerujuTransfer EBT
+        //             INNER JOIN dbo.OfficeDetail OD ON OD.OfficeDetailId = EBT.ToOffice
+        //             WHERE EBT.ExternalBerujuId = EB.ExternalBerujuId
+        //             AND EBT.TransferStatus = 1
+        //             FOR XML PATH(''), TYPE
+        //            ).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS MergedFromOfficeCode
+
+        //    FROM ExternalBeruju EB
+        //    INNER JOIN BerujuType BT ON EB.BerujuTypeId = BT.BerujuTypeId
+        //    INNER JOIN dbo.OfficeDetail OFC ON EB.OfficeId = OFC.OfficeDetailId
+        //    INNER JOIN FiscalYearRecord FY ON FY.FiscalYearId = EB.FiscalYearId
+        //    INNER JOIN dbo.BerujuSubTitle BST ON BST.BerujuSubTitleId = EB.BerujuSubTitleId
+        //    INNER JOIN dbo.ChaluPujigat CP on EB.ChaluOrPujigatTitleId = CP.ChaluPujigatId
+        //    LEFT JOIN dbo.BerujuSubTitleChild BSCT ON BSCT.BerujuSubTitleChildId = EB.BerujuSubTitleChildId
+        //    LEFT join SamparishadDetail sd on sd.ExternalBerujuId=eb.ExternalBerujuId
+        //    left join SamparikshadReqMaster sm on sm.ExternalBerujuId=eb.ExternalBerujuId
+
+        //    WHERE (@OfficeId IS NULL OR @OfficeId = 0 OR EB.OfficeId = @OfficeId)
+        //    AND (@FiscalYearId IS NULL OR @FiscalYearId = 0 OR EB.FiscalYearId = @FiscalYearId)
+        //    AND (@BerujuTypeId IS NULL OR @BerujuTypeId = 0 OR EB.BerujuTypeId = @BerujuTypeId)
+        //    AND (@BerujuSubTitleId IS NULL OR @BerujuSubTitleId = 0 OR EB.BerujuSubTitleId = @BerujuSubTitleId)
+        //    AND (@BerujuSubTitleChildId IS NULL OR @BerujuSubTitleChildId = 0 OR EB.BerujuSubTitleChildId = @BerujuSubTitleChildId)
+        //    AND (
+        //        @PanNo IS NULL OR LTRIM(RTRIM(@PanNo)) = ''
+        //        OR EXISTS (
+        //            SELECT 1 FROM ToWhomDetails TWD
+        //            WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
+        //            AND (
+        //                LTRIM(RTRIM(TWD.PanNumber)) LIKE LTRIM(RTRIM(@PanNo)) + '%'
+        //                OR LTRIM(RTRIM(TWD.PersonName)) LIKE LTRIM(RTRIM(@PanNo)) + '%'
+        //            )
+        //        )
+        //    )
+
+        //    ORDER BY EB.ExternalBerujuId DESC
+        //";
+
+        //var parameters = new List<SqlParameter>
+        //{
+        //    new SqlParameter("@OfficeId", (object)model.OfficeId ?? DBNull.Value),
+        //    new SqlParameter("@FiscalYearId", (object)model.FiscalYearId ?? DBNull.Value),
+        //    new SqlParameter("@BerujuTypeId", (object)model.BerujuTypeId ?? DBNull.Value),
+        //    new SqlParameter("@BerujuSubTitleId", (object)model.BerujuSubTitleId ?? DBNull.Value),
+        //    new SqlParameter("@BerujuSubTitleChildId", (object)model.BerujuSubTitleChildId ?? DBNull.Value),
+        //    new SqlParameter("@PanNo", (object)model.PanNo ?? DBNull.Value)
+        //};
+
+        //        var headers = new List<string>
+        //{
+        //    "कार्यालयको नाम", "कार्यालय कोड", "बेरुजु दफा","ब.उ.शि.नं", "व्यहोरा", "रकम",
+        //    "बेरुजु प्रकार","खर्च शिर्षक", "आ.ब.", "उप-प्रकार", "उप-उप प्रकार",
+        //    "PAN", "व्यक्ति वा फर्मको नाम","फर्छ्यौट चलानी", "फर्छ्यौट मिति","फर्छ्यौट रकम","चलानी नं","लगत कट्टा रकम","लगत कट्टा मिति", "मर्ज भई आएको"
+        //};
+
+
+
+        //   var fields = new List<string>
+        //{
+        //    "OfficeName", "OfficeCode", "BerujuNumber", "BudgetSubTitle", "BerujuDetails", "BerujuAmount",
+        //    "TypeName","KharchaSirsak", "FiscalYearTitle", "SubTitle", "SubTitleChild",
+        //    "PanNo", "FirmName","furcheutreqchalani","furcheutreqdate","furcheutamount","LetterNumber","ReviesedVoucherAmount","RevisedDate", "MergedFromOfficeCode"
+        //};
+
+        //        ExcelStreamExporter.ExportToExcel(
+        //            response,
+        //            "BerujuReport.xlsx",
+        //            ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString,
+        //            query,
+        //            parameters,
+        //            headers,
+        //            fields
+        //        );
+        //    }
+
+
+        //    public void ExportExternalBerujuToExcel(HttpResponseBase response, ReportVIewModel model)
+        //    {
+        //        string query = @"
+        //    SELECT 
+        //        EB.OfficeId,
+        //        OFC.OfficeName,
+        //        OFC.OfficeCode,
+        //        EB.BerujuTypeId,
+        //        EB.ExternalBerujuId,
+        //        EB.BerujuNumber,
+        //        EB.BerujuDetails,
+        //        EB.VoucharAmunt AS BerujuAmount,
+
+        //        BT.TypeName,
+        //        FY.FiscalYearTitle,
+        //        BST.SubTitle,
+        //        BSCT.SubTitleChild,
+        //        EB.BudgetSubTitle,
+        //        CP.TItlle AS KharchaSirsak,
+
+        //        -- Samparishad Detail
+        //        sd.LetterNumber,
+        //        sd.RevisedDate,
+        //        sd.ReviesedVoucherAmount,
+
+        //        -- Total Furcheut Amount for this Beruju
+        //        ISNULL(sm.TotalAmount, 0) AS furcheutamount,
+        //        sm.LetterNumber AS furcheutreqchalani,
+        //        sm.RequestedDateNep AS furcheutreqdate,
+
+        //        -- PAN numbers
+        //        STUFF(
+        //            (
+        //                SELECT ',' + TWD.PanNumber
+        //                FROM ToWhomDetails TWD
+        //                WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
+        //                  AND TWD.PanNumber IS NOT NULL
+        //                  AND LTRIM(RTRIM(TWD.PanNumber)) <> ''
+        //                FOR XML PATH(''), TYPE
+        //            ).value('.', 'NVARCHAR(MAX)'), 
+        //            1, 
+        //            1, 
+        //            ''
+        //        ) AS PanNo,
+
+        //        -- Person / Firm names
+        //        STUFF(
+        //            (
+        //                SELECT ',' + TWD.PersonName
+        //                FROM ToWhomDetails TWD
+        //                WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
+        //                  AND TWD.PersonName IS NOT NULL
+        //                  AND LTRIM(RTRIM(TWD.PersonName)) <> ''
+        //                FOR XML PATH(''), TYPE
+        //            ).value('.', 'NVARCHAR(MAX)'), 
+        //            1, 
+        //            1, 
+        //            ''
+        //        ) AS FirmName,
+
+        //        -- Merged from office
+        //        STUFF(
+        //            (
+        //                SELECT ',' + OD.OfficeCode + '-' + OD.OfficeName
+        //                FROM ExternalBerujuTransfer EBT
+        //                INNER JOIN dbo.OfficeDetail OD 
+        //                    ON OD.OfficeDetailId = EBT.ToOffice
+        //                WHERE EBT.ExternalBerujuId = EB.ExternalBerujuId
+        //                  AND EBT.TransferStatus = 1
+        //                FOR XML PATH(''), TYPE
+        //            ).value('.', 'NVARCHAR(MAX)'), 
+        //            1, 
+        //            1, 
+        //            ''
+        //        ) AS MergedFromOfficeCode
+
+        //    FROM ExternalBeruju EB
+
+        //    INNER JOIN BerujuType BT 
+        //        ON EB.BerujuTypeId = BT.BerujuTypeId
+
+        //    INNER JOIN dbo.OfficeDetail OFC 
+        //        ON EB.OfficeId = OFC.OfficeDetailId
+
+        //    INNER JOIN FiscalYearRecord FY 
+        //        ON FY.FiscalYearId = EB.FiscalYearId
+
+        //    INNER JOIN dbo.BerujuSubTitle BST 
+        //        ON BST.BerujuSubTitleId = EB.BerujuSubTitleId
+
+        //    INNER JOIN dbo.ChaluPujigat CP 
+        //        ON EB.ChaluOrPujigatTitleId = CP.ChaluPujigatId
+
+        //    LEFT JOIN dbo.BerujuSubTitleChild BSCT 
+        //        ON BSCT.BerujuSubTitleChildId = EB.BerujuSubTitleChildId
+
+
+        //    /* ============================================================
+        //       SAMARISHAD DETAIL
+        //       Aggregate first so multiple detail records do not duplicate
+        //       the ExternalBeruju row.
+        //       ============================================================ */
+        //    LEFT JOIN
+        //    (
+        //        SELECT
+        //            ExternalBerujuId,
+        //            MAX(LetterNumber) AS LetterNumber,
+        //            MAX(RevisedDate) AS RevisedDate,
+        //            SUM(ISNULL(ReviesedVoucherAmount, 0)) AS ReviesedVoucherAmount
+        //        FROM SamparishadDetail
+        //        GROUP BY ExternalBerujuId
+        //    ) sd
+        //        ON sd.ExternalBerujuId = EB.ExternalBerujuId
+
+
+        //    /* ============================================================
+        //       FURCHEUT
+        //       Aggregate all SamparikshadReqMaster records for each
+        //       Beruju into ONE total amount.
+
+        //       Example:
+        //           Ram   = 300
+        //           Shyam = 200
+        //           ----------------
+        //           Total = 500
+
+        //       Excel will show:
+        //           Beruju Amount = 1000
+        //           Furcheut      = 500
+        //       ============================================================ */
+        //    LEFT JOIN
+        //    (
+        //        SELECT
+        //            ExternalBerujuId,
+
+        //            SUM(ISNULL(TotalAmount, 0)) AS TotalAmount,
+
+        //            MAX(LetterNumber) AS LetterNumber,
+
+        //            MAX(RequestedDateNep) AS RequestedDateNep
+
+        //        FROM SamparikshadReqMaster
+
+        //        GROUP BY ExternalBerujuId
+
+        //    ) sm
+        //        ON sm.ExternalBerujuId = EB.ExternalBerujuId
+
+
+        //    WHERE 
+        //        (@OfficeId IS NULL 
+        //            OR @OfficeId = 0 
+        //            OR EB.OfficeId = @OfficeId)
+
+        //    AND (@FiscalYearId IS NULL 
+        //            OR @FiscalYearId = 0 
+        //            OR EB.FiscalYearId = @FiscalYearId)
+
+        //    AND (@BerujuTypeId IS NULL 
+        //            OR @BerujuTypeId = 0 
+        //            OR EB.BerujuTypeId = @BerujuTypeId)
+
+        //    AND (@BerujuSubTitleId IS NULL 
+        //            OR @BerujuSubTitleId = 0 
+        //            OR EB.BerujuSubTitleId = @BerujuSubTitleId)
+
+        //    AND (@BerujuSubTitleChildId IS NULL 
+        //            OR @BerujuSubTitleChildId = 0 
+        //            OR EB.BerujuSubTitleChildId = @BerujuSubTitleChildId)
+
+        //    AND
+        //    (
+        //        @PanNo IS NULL
+        //        OR LTRIM(RTRIM(@PanNo)) = ''
+
+        //        OR EXISTS
+        //        (
+        //            SELECT 1
+        //            FROM ToWhomDetails TWD
+
+        //            WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
+
+        //            AND
+        //            (
+        //                LTRIM(RTRIM(TWD.PanNumber)) 
+        //                    LIKE LTRIM(RTRIM(@PanNo)) + '%'
+
+        //                OR
+
+        //                LTRIM(RTRIM(TWD.PersonName)) 
+        //                    LIKE LTRIM(RTRIM(@PanNo)) + '%'
+        //            )
+        //        )
+        //    )
+
+        //    ORDER BY EB.ExternalBerujuId DESC
+        //";
+
+
+        //        // ============================================================
+        //        // PARAMETERS
+        //        // ============================================================
+
+        //        var parameters = new List<SqlParameter>
+        //{
+        //    new SqlParameter(
+        //        "@OfficeId",
+        //        (object)model.OfficeId ?? DBNull.Value
+        //    ),
+
+        //    new SqlParameter(
+        //        "@FiscalYearId",
+        //        (object)model.FiscalYearId ?? DBNull.Value
+        //    ),
+
+        //    new SqlParameter(
+        //        "@BerujuTypeId",
+        //        (object)model.BerujuTypeId ?? DBNull.Value
+        //    ),
+
+        //    new SqlParameter(
+        //        "@BerujuSubTitleId",
+        //        (object)model.BerujuSubTitleId ?? DBNull.Value
+        //    ),
+
+        //    new SqlParameter(
+        //        "@BerujuSubTitleChildId",
+        //        (object)model.BerujuSubTitleChildId ?? DBNull.Value
+        //    ),
+
+        //    new SqlParameter(
+        //        "@PanNo",
+        //        (object)model.PanNo ?? DBNull.Value
+        //    )
+        //};
+
+
+        //        // ============================================================
+        //        // EXCEL HEADERS
+        //        // ============================================================
+
+        //        var headers = new List<string>
+        //{
+        //    "कार्यालयको नाम",
+        //    "कार्यालय कोड",
+        //    "बेरुजु दफा",
+        //    "ब.उ.शि.नं",
+        //    "व्यहोरा",
+        //    "रकम",
+        //    "बेरुजु प्रकार",
+        //    "खर्च शिर्षक",
+        //    "आ.ब.",
+        //    "उप-प्रकार",
+        //    "उप-उप प्रकार",
+
+        //    "PAN",
+        //    "व्यक्ति वा फर्मको नाम",
+
+        //    "फर्छ्यौट चलानी",
+        //    "फर्छ्यौट मिति",
+        //    "फर्छ्यौट रकम",
+
+        //    "चलानी नं",
+        //    "लगत कट्टा रकम",
+        //    "लगत कट्टा मिति",
+
+        //    "मर्ज भई आएको"
+        //};
+
+
+        //        // ============================================================
+        //        // FIELDS
+        //        // ============================================================
+
+        //        var fields = new List<string>
+        //{
+        //    "OfficeName",
+        //    "OfficeCode",
+        //    "BerujuNumber",
+        //    "BudgetSubTitle",
+        //    "BerujuDetails",
+        //    "BerujuAmount",
+
+        //    "TypeName",
+        //    "KharchaSirsak",
+        //    "FiscalYearTitle",
+        //    "SubTitle",
+        //    "SubTitleChild",
+
+        //    "PanNo",
+        //    "FirmName",
+
+        //    "furcheutreqchalani",
+        //    "furcheutreqdate",
+        //    "furcheutamount",
+
+        //    "LetterNumber",
+        //    "ReviesedVoucherAmount",
+        //    "RevisedDate",
+
+        //    "MergedFromOfficeCode"
+        //};
+
+
+        //        // ============================================================
+        //        // EXPORT
+        //        // ============================================================
+
+        //        ExcelStreamExporter.ExportToExcel(
+        //            response,
+        //            "BerujuReport.xlsx",
+        //            ConfigurationManager
+        //                .ConnectionStrings["DefaultConnection"]
+        //                .ConnectionString,
+        //            query,
+        //            parameters,
+        //            headers,
+        //            fields
+        //        );
+        //    }
+
+
+        public void ExportExternalBerujuToExcel(
+            HttpResponseBase response,
+            ReportVIewModel model)
         {
             string query = @"
-        SELECT 
-            EB.OfficeId,
-            OFC.OfficeName,
-            OFC.OfficeCode,
-            EB.BerujuTypeId,
-            EB.ExternalBerujuId,
-            EB.BerujuNumber,
-            EB.BerujuDetails,
-            EB.VoucharAmunt BerujuAmount,
-            BT.TypeName,
-            FY.FiscalYearTitle,
-            BST.SubTitle,
-            BSCT.SubTitleChild,
-            EB.BudgetSubTitle,
-            CP.TItlle as KharchaSirsak,
+            SELECT
+                OFC.OfficeName,
+                OFC.OfficeCode,
+                EB.BerujuNumber,
+                EB.BudgetSubTitle,
+                EB.BerujuDetails,
+                EB.VoucharAmunt AS BerujuAmount,
+                BT.TypeName,
+                CP.TItlle AS KharchaSirsak,
+                FY.FiscalYearTitle,
+                BST.SubTitle,
+                BSCT.SubTitleChild,
 
-            STUFF(
-                (SELECT ',' + TWD.PanNumber
-                 FROM ToWhomDetails TWD
-                 WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
-                 AND TWD.PanNumber IS NOT NULL
-                 AND LTRIM(RTRIM(TWD.PanNumber)) <> ''
-                 FOR XML PATH(''), TYPE
-                ).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS PanNo,
+                /* Furcheut total for this Beruju */
+                ISNULL(F.FurcheutAmount, 0) AS FurcheutAmount,
 
-            STUFF(
-                (SELECT ',' + TWD.PersonName
-                 FROM ToWhomDetails TWD
-                 WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
-                 AND TWD.PersonName IS NOT NULL
-                 AND LTRIM(RTRIM(TWD.PersonName)) <> ''
-                 FOR XML PATH(''), TYPE
-                ).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS FirmName,
+                /* Lagat katta total for this Beruju */
+                ISNULL(LK.LagatKattaAmount, 0) AS LagatKattaAmount,
 
-            STUFF(
-                (SELECT ',' + OD.OfficeCode + '-' + OD.OfficeName
-                 FROM ExternalBerujuTransfer EBT
-                 INNER JOIN dbo.OfficeDetail OD ON OD.OfficeDetailId = EBT.ToOffice
-                 WHERE EBT.ExternalBerujuId = EB.ExternalBerujuId
-                 AND EBT.TransferStatus = 1
-                 FOR XML PATH(''), TYPE
-                ).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS MergedFromOfficeCode
+                /* Merged from office */
+                STUFF(
+                    (
+                        SELECT
+                            ',' + OD.OfficeCode + '-' + OD.OfficeName
+                        FROM ExternalBerujuTransfer EBT
+                        INNER JOIN dbo.OfficeDetail OD
+                            ON OD.OfficeDetailId = EBT.ToOffice
+                        WHERE EBT.ExternalBerujuId = EB.ExternalBerujuId
+                          AND EBT.TransferStatus = 1
+                        FOR XML PATH(''), TYPE
+                    ).value('.', 'NVARCHAR(MAX)'),
+                    1,
+                    1,
+                    ''
+                ) AS MergedFromOfficeCode,
 
-        FROM ExternalBeruju EB
-        INNER JOIN BerujuType BT ON EB.BerujuTypeId = BT.BerujuTypeId
-        INNER JOIN dbo.OfficeDetail OFC ON EB.OfficeId = OFC.OfficeDetailId
-        INNER JOIN FiscalYearRecord FY ON FY.FiscalYearId = EB.FiscalYearId
-        INNER JOIN dbo.BerujuSubTitle BST ON BST.BerujuSubTitleId = EB.BerujuSubTitleId
-        INNER JOIN dbo.ChaluPujigat CP on EB.ChaluOrPujigatTitleId = CP.ChaluPujigatId
-        LEFT JOIN dbo.BerujuSubTitleChild BSCT ON BSCT.BerujuSubTitleChildId = EB.BerujuSubTitleChildId
+                /* Person / firm names for this Beruju, comma separated
+                   Beruju 13: firms a, b, c => 'a,b,c' */
+                STUFF(
+                    (
+                        SELECT ',' + TWD.PersonName
+                        FROM ToWhomDetails TWD
+                        WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
+                          AND TWD.PersonName IS NOT NULL
+                          AND LTRIM(RTRIM(TWD.PersonName)) <> ''
+                        FOR XML PATH(''), TYPE
+                    ).value('.', 'NVARCHAR(MAX)'),
+                    1,
+                    1,
+                    ''
+                ) AS FirmName
 
-        WHERE (@OfficeId IS NULL OR @OfficeId = 0 OR EB.OfficeId = @OfficeId)
-        AND (@FiscalYearId IS NULL OR @FiscalYearId = 0 OR EB.FiscalYearId = @FiscalYearId)
-        AND (@BerujuTypeId IS NULL OR @BerujuTypeId = 0 OR EB.BerujuTypeId = @BerujuTypeId)
-        AND (@BerujuSubTitleId IS NULL OR @BerujuSubTitleId = 0 OR EB.BerujuSubTitleId = @BerujuSubTitleId)
-        AND (@BerujuSubTitleChildId IS NULL OR @BerujuSubTitleChildId = 0 OR EB.BerujuSubTitleChildId = @BerujuSubTitleChildId)
-        AND (
-            @PanNo IS NULL OR LTRIM(RTRIM(@PanNo)) = ''
-            OR EXISTS (
-                SELECT 1 FROM ToWhomDetails TWD
-                WHERE TWD.InternalOrExternalId = EB.ExternalBerujuId
-                AND (
-                    LTRIM(RTRIM(TWD.PanNumber)) LIKE LTRIM(RTRIM(@PanNo)) + '%'
-                    OR LTRIM(RTRIM(TWD.PersonName)) LIKE LTRIM(RTRIM(@PanNo)) + '%'
-                )
-            )
-        )
+            FROM ExternalBeruju EB
 
-        ORDER BY EB.ExternalBerujuId DESC
-    ";
+            INNER JOIN BerujuType BT
+                ON EB.BerujuTypeId = BT.BerujuTypeId
 
-    var parameters = new List<SqlParameter>
-    {
-        new SqlParameter("@OfficeId", (object)model.OfficeId ?? DBNull.Value),
-        new SqlParameter("@FiscalYearId", (object)model.FiscalYearId ?? DBNull.Value),
-        new SqlParameter("@BerujuTypeId", (object)model.BerujuTypeId ?? DBNull.Value),
-        new SqlParameter("@BerujuSubTitleId", (object)model.BerujuSubTitleId ?? DBNull.Value),
-        new SqlParameter("@BerujuSubTitleChildId", (object)model.BerujuSubTitleChildId ?? DBNull.Value),
-        new SqlParameter("@PanNo", (object)model.PanNo ?? DBNull.Value)
-    };
+            INNER JOIN dbo.OfficeDetail OFC
+                ON EB.OfficeId = OFC.OfficeDetailId
+
+            INNER JOIN FiscalYearRecord FY
+                ON FY.FiscalYearId = EB.FiscalYearId
+
+            INNER JOIN dbo.BerujuSubTitle BST
+                ON BST.BerujuSubTitleId = EB.BerujuSubTitleId
+
+            INNER JOIN dbo.ChaluPujigat CP
+                ON EB.ChaluOrPujigatTitleId = CP.ChaluPujigatId
+
+            LEFT JOIN dbo.BerujuSubTitleChild BSCT
+                ON BSCT.BerujuSubTitleChildId = EB.BerujuSubTitleChildId
+
+            /* =====================================================
+               FURCHEUT TOTAL (one row per ExternalBerujuId)
+
+               Beruju 11: Ram 300 + Shyam 200 => FurcheutAmount 500
+               ===================================================== */
+            LEFT JOIN
+            (
+                SELECT
+                    ExternalBerujuId,
+                    SUM(ISNULL(TotalAmount, 0)) AS FurcheutAmount
+                FROM SamparikshadReqMaster
+                GROUP BY ExternalBerujuId
+            ) F
+                ON F.ExternalBerujuId = EB.ExternalBerujuId
+
+            /* =====================================================
+               LAGAT KATTA TOTAL (one row per ExternalBerujuId)
+               ===================================================== */
+            LEFT JOIN
+            (
+                SELECT
+                    ExternalBerujuId,
+                    SUM(ISNULL(ReviesedVoucherAmount, 0)) AS LagatKattaAmount
+                FROM SamparishadDetail
+                GROUP BY ExternalBerujuId
+            ) LK
+                ON LK.ExternalBerujuId = EB.ExternalBerujuId
+
+            WHERE
+                (@OfficeId IS NULL OR @OfficeId = 0
+                    OR EB.OfficeId = @OfficeId)
+
+                AND (@FiscalYearId IS NULL OR @FiscalYearId = 0
+                    OR EB.FiscalYearId = @FiscalYearId)
+
+                AND (@BerujuTypeId IS NULL OR @BerujuTypeId = 0
+                    OR EB.BerujuTypeId = @BerujuTypeId)
+
+                AND (@BerujuSubTitleId IS NULL OR @BerujuSubTitleId = 0
+                    OR EB.BerujuSubTitleId = @BerujuSubTitleId)
+
+                AND (@BerujuSubTitleChildId IS NULL OR @BerujuSubTitleChildId = 0
+                    OR EB.BerujuSubTitleChildId = @BerujuSubTitleChildId)
+
+            ORDER BY EB.ExternalBerujuId DESC
+            ";
+
+            // ============================================================
+            // PARAMETERS
+            // ============================================================
+
+            var parameters = new List<SqlParameter>
+            {
+                new SqlParameter("@OfficeId",
+                    (object)model.OfficeId ?? DBNull.Value),
+
+                new SqlParameter("@FiscalYearId",
+                    (object)model.FiscalYearId ?? DBNull.Value),
+
+                new SqlParameter("@BerujuTypeId",
+                    (object)model.BerujuTypeId ?? DBNull.Value),
+
+                new SqlParameter("@BerujuSubTitleId",
+                    (object)model.BerujuSubTitleId ?? DBNull.Value),
+
+                new SqlParameter("@BerujuSubTitleChildId",
+                    (object)model.BerujuSubTitleChildId ?? DBNull.Value)
+            };
+
+            // ============================================================
+            // EXCEL HEADERS
+            // ============================================================
 
             var headers = new List<string>
-    {
-        "कार्यालयको नाम", "कार्यालय कोड", "बेरुजु दफा","ब.उ.शि.नं", "व्यहोरा", "रकम",
-        "बेरुजु प्रकार","खर्च शिर्षक", "आ.ब.", "उप-प्रकार", "उप-उप प्रकार",
-        "PAN", "व्यक्ति वा फर्मको नाम", "मर्ज भई आएको"
-    };
+            {
+                "कार्यालयको नाम",
+                "कार्यालय कोड",
+                "बेरुजु दफा",
+                "ब.उ.शि.नं",
+                "व्यहोरा",
+                "व्यक्ति वा फर्मको नाम",
+                "रकम",
+                "बेरुजु प्रकार",
+                "खर्च शिर्षक",
+                "आ.ब.",
+                "उप-प्रकार",
+                "उप-उप प्रकार",
+                "फर्छ्यौट रकम",
+                "लगत कट्टा रकम",
+                "मर्ज भई आएको"
+          
+            };
+
+            // ============================================================
+            // DATABASE FIELDS (same order as headers)
+            // ============================================================
 
             var fields = new List<string>
-    {
-        "OfficeName", "OfficeCode", "BerujuNumber", "BudgetSubTitle", "BerujuDetails", "BerujuAmount",
-        "TypeName","KharchaSirsak", "FiscalYearTitle", "SubTitle", "SubTitleChild",
-        "PanNo", "FirmName", "MergedFromOfficeCode"
-    };
+            {
+                "OfficeName",
+                "OfficeCode",
+                "BerujuNumber",
+                "BudgetSubTitle",
+                "BerujuDetails",
+                 "FirmName",
+                "BerujuAmount",
+                "TypeName",
+                "KharchaSirsak",
+                "FiscalYearTitle",
+                "SubTitle",
+                "SubTitleChild",
+                "FurcheutAmount",
+                "LagatKattaAmount",
+                "MergedFromOfficeCode"
+               
+            };
+
+            // ============================================================
+            // EXPORT TO EXCEL
+            // ============================================================
 
             ExcelStreamExporter.ExportToExcel(
                 response,
                 "BerujuReport.xlsx",
-                ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString,
+                ConfigurationManager
+                    .ConnectionStrings["DefaultConnection"]
+                    .ConnectionString,
                 query,
                 parameters,
                 headers,
                 fields
             );
         }
-
 
         public void ExportExternalBerujuHierarchyToExcel(HttpResponseBase response, ReportVIewModel model)
         {

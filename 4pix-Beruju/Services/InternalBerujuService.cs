@@ -1294,7 +1294,7 @@ namespace _4pix_Beruju.Services
                 //var ExternalBerujuIdParam = new SqlParameter { ParameterName = "@ExternalBerujuId", Value = model.ExternalBerujuId };
                 //var BerujuTypeIdParam = new SqlParameter { ParameterName = "@BerujuTypeId", Value = model.BerujuTypeId };
                 var ReviesedVoucherAmountParam = new SqlParameter { ParameterName = "@ReviesedVoucherAmount", Value = model.ReviesedVoucherAmount };
-                var RevisedDateParam = new SqlParameter { ParameterName = "@RevisedDate", Value = DateTime.Now };
+                var RevisedDateParam = new SqlParameter { ParameterName = "@RevisedDate", Value = model.RevisedDate };
                 var OfficeIdParam = new SqlParameter { ParameterName = "@OfficeId", Value = model.OfficeId };
                 var UploadFileDetailsParam = new SqlParameter { ParameterName = "@UploadFileDetails", Value = model.UploadFileDetails };
                 var LetterNumberParam = new SqlParameter { ParameterName = "@LetterNumber", Value = model.LetterNumber };

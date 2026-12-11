@@ -139,6 +139,8 @@ namespace _4pix_Beruju.Models
         public string OfficeCode { get; set; }
         public string OfficeName { get; set; }
 
+        public int  KoshTypeId { get; set; }
+
         // ================= ALYA =================
         public decimal Alya_Niyamit { get; set; }
         public decimal Alya_Asul { get; set; }

@@ -462,7 +462,6 @@ namespace _4pix_Beruju.Areas.LocalLevel.Controllers
             model.OfficeId = CurrentLoginOfficeId;
             model.CurrentLoginUserofficeTypeID = CurrentLoginuserOfficeTypeForDistrict;//static code for district
             model.CurrentLoginUserDistrictId = CurrentDistrictId;//District Users
-
             return View(model);
         }
 
@@ -1900,85 +1899,129 @@ namespace _4pix_Beruju.Areas.LocalLevel.Controllers
         public PartialViewResult Anusuchi16(ReportVIewModel model)
         {
 
-            //if(model.OfficeTypeSearchId>0)
+            ////if(model.OfficeTypeSearchId>0)
+            ////{
+
+            ////}
+            //model.Anusuchi16ViewModelList = new List<Anusuchi16ViewModel>();
+
+            //if (CurrentLoginUserTypeId == 4)
             //{
+            //    model.Anusuchi16ViewModelList = RS.spGetAnusuchiSixteenNew(model.OfficeId, model.KoshID, model.FiscalYearId);
+            //    model.OfficeIdForReportHeader = model.OfficeId;
+            //    model.OfficeTypeForReportHeader = Utilities.GetUsertypeByOfficeDetailId(model.OfficeId);
+            //    model.OfficeId = CurrentLoginOfficeId;
+            //    model.CurrentLoginUserTypeviewModel = CurrentLoginUserTypeId;
+
 
             //}
-            model.Anusuchi16ViewModelList = new List<Anusuchi16ViewModel>();
 
-            if (CurrentLoginUserTypeId == 4)
+            //else
+            //{
+            //    int SearchUserOfficeId = CurrentLoginOfficeId;
+            //    if (CurrentLoginuserOfficeTypeForDistrict == 101)//static code for district users
+            //    {
+            //        SearchUserOfficeId = model.OfficeId;
+            //    }
+
+            //    if (model.OfficeTypeSearchId == 1)//province user
+            //    {
+
+            //        if (CurrentLoginUserTypeId == 8 || CurrentLoginUserTypeId == 9)//this is for karnali beruju only
+            //        {
+            //            SearchUserOfficeId = 7;
+            //        }
+            //        else
+            //        {
+            //            SearchUserOfficeId = CurrentLoginOfficeId;
+            //        }
+
+
+            //    }
+            //    else if (model.OfficeTypeSearchId == 2)//mantralaya
+            //    {
+            //        SearchUserOfficeId = model.MininstrySearchId;
+            //    }
+            //    else if (model.OfficeTypeSearchId == 3)//Nirdeshanayalay
+            //    {
+            //        SearchUserOfficeId = model.BivagSearchId;
+            //    }
+            //    else if (model.OfficeTypeSearchId == 4)//Karyalaya
+            //    {
+
+            //        SearchUserOfficeId = model.NirdeshnalayaSearchId;
+            //    }
+            //    else if (model.OfficeTypeSearchId == 5)//AAyog
+            //    {
+
+            //        SearchUserOfficeId = model.KaryalayaSearchId;
+            //    }
+            //    else if (model.OfficeTypeSearchId == 6)//LocalLevel
+            //    {
+            //        SearchUserOfficeId = model.LocalLevelOfficeId;
+
+            //    }
+            //    else if (model.OfficeTypeSearchId == 7)//sachiwalaya
+            //    {
+
+            //    }
+
+            //    //model.BerujuLagatKhataVMList = RS.GetReportBerujuLagatKhata(CurrentLoginOfficeId, model.KoshID, model.FiscalYearId);
+            //    model.Anusuchi16ViewModelList = RS.spGetAnusuchiSixteenNew(SearchUserOfficeId, model.KoshID, model.FiscalYearId);
+            //    model.OfficeId = CurrentLoginOfficeId;
+            //    model.OfficeIdForReportHeader = SearchUserOfficeId;
+            //    model.CurrentLoginUserTypeviewModel = CurrentLoginUserTypeId;
+            //    model.OfficeTypeForReportHeader = CurrentLoginUserTypeId;
+
+            //}
+
+            if (model.FiscalYearId == 0)
             {
-                model.Anusuchi16ViewModelList = RS.spGetAnusuchiSixteenNew(model.OfficeId, model.KoshID, model.FiscalYearId);
-                model.OfficeIdForReportHeader = model.OfficeId;
-                model.OfficeTypeForReportHeader = Utilities.GetUsertypeByOfficeDetailId(model.OfficeId);
-                model.OfficeId = CurrentLoginOfficeId;
+                model.ProvinceIdSearch = CurrentLoginUserProvinceId;
                 model.CurrentLoginUserTypeviewModel = CurrentLoginUserTypeId;
-
-
+                model.OfficeId = CurrentLoginOfficeId;
+                model.CurrentLoginUserofficeTypeID = CurrentLoginuserOfficeTypeForDistrict;//static code for district
+                model.CurrentLoginUserDistrictId = CurrentDistrictId;//District Users
+                ViewBag.ErrorMessage = @"कृपया आर्थिक बर्ष छान्नुहोस";
+                return PartialView("_ErrorViews", model);
             }
-
+            var officeFilter = OfficeFilterHelper.ResolveOfficeFilter(model);
+            model.BaushiNumberId = 0;
+            int SearchUserOfficeId;
+            if (CurrentLoginUserTypeId==1)
+            {
+                 SearchUserOfficeId = officeFilter.OfficeId; 
+            }
             else
             {
-                int SearchUserOfficeId = CurrentLoginOfficeId;
-                if (CurrentLoginuserOfficeTypeForDistrict == 101)//static code for district users
-                {
-                    SearchUserOfficeId = model.OfficeId;
-                }
-
-                if (model.OfficeTypeSearchId == 1)//province user
-                {
-
-                    if (CurrentLoginUserTypeId == 8 || CurrentLoginUserTypeId == 9)//this is for karnali beruju only
-                    {
-                        SearchUserOfficeId = 7;
-                    }
-                    else
-                    {
-                        SearchUserOfficeId = CurrentLoginOfficeId;
-                    }
-
-
-                }
-                else if (model.OfficeTypeSearchId == 2)//mantralaya
-                {
-                    SearchUserOfficeId = model.MininstrySearchId;
-                }
-                else if (model.OfficeTypeSearchId == 3)//Nirdeshanayalay
-                {
-                    SearchUserOfficeId = model.BivagSearchId;
-                }
-                else if (model.OfficeTypeSearchId == 4)//Karyalaya
-                {
-
-                    SearchUserOfficeId = model.NirdeshnalayaSearchId;
-                }
-                else if (model.OfficeTypeSearchId == 5)//AAyog
-                {
-
-                    SearchUserOfficeId = model.KaryalayaSearchId;
-                }
-                else if (model.OfficeTypeSearchId == 6)//LocalLevel
-                {
-                    SearchUserOfficeId = model.LocalLevelOfficeId;
-
-                }
-                else if (model.OfficeTypeSearchId == 7)//sachiwalaya
-                {
-
-                }
-
-                //model.BerujuLagatKhataVMList = RS.GetReportBerujuLagatKhata(CurrentLoginOfficeId, model.KoshID, model.FiscalYearId);
-                model.Anusuchi16ViewModelList = RS.spGetAnusuchiSixteenNew(SearchUserOfficeId, model.KoshID, model.FiscalYearId);
-                model.OfficeId = CurrentLoginOfficeId;
-                model.OfficeIdForReportHeader = SearchUserOfficeId;
-                model.CurrentLoginUserTypeviewModel = CurrentLoginUserTypeId;
-                model.OfficeTypeForReportHeader = CurrentLoginUserTypeId;
-
+                SearchUserOfficeId = CurrentLoginOfficeId;
             }
 
+               
+           
+
+         
+     
+            model.OfficeId = SearchUserOfficeId;
+
+            model.OfficeTypeSearchId = officeFilter.OfficeTypeId;
+
+            model.BerujuSampaReportVMList = RS.BerujuFurcheutJistReportAdmin(SearchUserOfficeId, model.OfficeTypeSearchId, model.FiscalYearId, model.KoshID);
+            
+            if(model.KoshID > 0) 
+            { 
+            model.BerujuSampaReportVMList = model.BerujuSampaReportVMList.Where(x => x.KoshTypeId==model.KoshID).ToList();
+            }
+
+            model.OfficeId = CurrentLoginOfficeId;
+            model.OfficeIdForReportHeader = SearchUserOfficeId;
+            model.CurrentLoginUserTypeviewModel = CurrentLoginUserTypeId;
+            model.OfficeTypeForReportHeader = CurrentLoginUserTypeId;
+            return PartialView("_PartialBerujuFurcheutJistReportAdmin", model);
 
 
-            return PartialView("_AnusuchiSixteen", model);
+
+            //return PartialView("_AnusuchiSixteen", model);
         }
 
 

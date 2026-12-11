@@ -16,8 +16,8 @@
                 <th>बेरूजु रकम</th>
                 <th>सम्परीक्षण रकम</th>
                 <th>पूर्ण विवरण</th>
-                @*<th>सच्चाउनुहोस</th>*@
-                @*<th>हटाउनुहोस</th>*@
+                <th>सच्चाउनुहोस</th>
+                <th>हटाउनुहोस</th>
                 @*<th>सम्परिक्षण</th>*@
             </tr>
         </thead>
@@ -38,12 +38,12 @@
                     <td>
                         @Html.ActionLink(" ", "ViewDetailSamparikshadForm", new { @id = item.SamparishadId, @id1 = item.ExternalBerujuId }, new { @class = "edits fa fa-eye" })
                     </td>
-                    @*<td>
+                    <td>
                         @Html.ActionLink(" ", "EditSamparikshadForm", new { @id = item.SamparishadId, @id1 = item.ExternalBerujuId }, new { @class = "edits fa fa-edit" })
-                    </td>*@
-                    @*<td>
+                    </td>
+                    <td>
                         @Html.ActionLink(" ", "DeleteSamparikshad", new { @id = item.SamparishadId }, new { @class = "edits fa fa-trash" })
-                    </td>*@
+                    </td>
                 </tr>
                 ++i;
             }

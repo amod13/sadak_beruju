@@ -997,7 +997,7 @@ Where ProvinceId='" + ProvinceId + "' and UserTypeId in (7)").ToList();
 
         public static ApplicationDetail GetApplicationDetails()
         {
-            ApplicationDetail model = new ApplicationDetail();
+            ApplicationDetail model = new ApplicationDetail(); 
             using (BerujuEntities db = new BerujuEntities())
             {
                 model = db.ApplicationDetail.FirstOrDefault();
